@@ -1,4 +1,5 @@
 // Unlisted motivational video reel template (Clay poster aesthetic, no sitemap/nav entry).
+// Supports either a privacy-enhanced YouTube embed (for fast streaming) or a local <video>.
 
 import { site } from '../site.config.js';
 import { esc } from '../lib/html.js';
@@ -12,17 +13,20 @@ export function renderReelPage(reel) {
     return `<span class="reel-cell band-${band}" data-lit="false"></span>`;
   }).join('');
 
-  const main = `    <header class="reel-head">
-      <p class="eyebrow" id="reelEyebrow">${esc(reel.eyebrow)}</p>
-      <h1 id="reelHeading">${esc(reel.heading)}</h1>
-      <p class="reel-mantra" id="reelMantra">${esc(reel.mantra)}</p>
-    </header>
+  const isEmbed = Boolean(reel.embedSrc);
 
-    <section class="reel-layout" id="reelSection" aria-label="${esc(reel.sectionLabel)}">
-      <div class="reel-stage">
-        <div class="reel-frame">
-          <div class="reel-screen">
-            <video
+  const mediaHtml = isEmbed
+    ? `<div class="reel-embed-wrap">
+              <iframe
+                class="reel-embed"
+                src="${esc(reel.embedSrc)}"
+                title="${esc(reel.videoLabel)}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>`
+    : `<video
               class="reel-video"
               id="reelVideo"
               src="${esc(reel.videoSrc)}"
@@ -34,12 +38,24 @@ export function renderReelPage(reel) {
             ></video>
             <button type="button" class="reel-overlay-play" id="playOverlay" hidden aria-label="${esc(reel.playLabel)}">
               <span>${esc(reel.playLabel)}</span>
-            </button>
+            </button>`;
+
+  const main = `    <header class="reel-head">
+      <p class="eyebrow" id="reelEyebrow">${esc(reel.eyebrow)}</p>
+      <h1 id="reelHeading">${esc(reel.heading)}</h1>
+      <p class="reel-mantra" id="reelMantra">${esc(reel.mantra)}</p>
+    </header>
+
+    <section class="reel-layout" id="reelSection" aria-label="${esc(reel.sectionLabel)}">
+      <div class="reel-stage">
+        <div class="reel-frame">
+          <div class="reel-screen" id="reelScreen">
+            ${mediaHtml}
           </div>
-          <div class="reel-cells" aria-hidden="true">${cells}</div>
+          <div class="reel-cells" id="reelCells"${isEmbed ? ' hidden' : ''} aria-hidden="true">${cells}</div>
         </div>
 
-        <div class="reel-controls">
+        <div class="reel-controls" id="reelControls"${isEmbed ? ' hidden' : ''}>
           <button type="button" class="reel-btn reel-btn-primary" id="playToggle">${esc(reel.playLabel)}</button>
           <button type="button" class="reel-btn" id="replayBtn" hidden>Watch again</button>
           <p class="reel-status" id="reelStatus" aria-live="polite">Starts from the beginning with sound.</p>
@@ -59,7 +75,7 @@ export function renderReelPage(reel) {
         </div>
       </aside>
     </section>
-    <script type="application/json" id="reelPeerData">${JSON.stringify(reel.peer).replace(/</g, '\\u003c')}</script>`;
+    <script type="application/json" id="reelData">${JSON.stringify({ current: reel.self, peer: reel.peer }).replace(/</g, '\\u003c')}</script>`;
 
   return renderPage({
     title: `${reel.pageTitle}: ${site.name}`,

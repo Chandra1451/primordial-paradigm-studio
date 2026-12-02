@@ -114,6 +114,24 @@
   background: var(--text);
 }
 
+.reel-embed-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--text);
+}
+
+.reel-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.reel-cells[hidden],
+.reel-controls[hidden] {
+  display: none;
+}
+
 /* Growth-ring progress cells below video */
 .reel-cells {
   display: grid;

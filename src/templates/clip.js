@@ -1,5 +1,5 @@
 // Minimal unlisted single-video page: year-2000s retro web aesthetic, funny heading,
-// WebVTT subtitles, and single-viewport layout with zero scrolling.
+// privacy-enhanced YouTube embed, and single-viewport layout with zero scrolling.
 
 import { site } from '../site.config.js';
 import { esc } from '../lib/html.js';
@@ -34,21 +34,21 @@ export function renderClipPage(clip) {
       </div>
 
       <div class="y2k-well">
-        <video
-          class="clip-video"
-          src="${esc(clip.videoSrc)}"
-          playsinline
-          controls
-          preload="auto"
-          aria-label="${esc(clip.title)}"
-        >
-          <track kind="subtitles" srclang="en" label="English" src="${esc(clip.trackSrc)}" default>
-        </video>
+        <div class="y2k-embed-wrap">
+          <iframe
+            class="clip-embed"
+            src="${esc(clip.embedSrc)}"
+            title="${esc(clip.title)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
 
       <div class="y2k-statusbar" aria-hidden="true">
-        <span>Ready • Sound ON</span>
-        <span>Captions: EN</span>
+        <span>Ready • YouTube Stream</span>
+        <span>Captions: CC</span>
       </div>
     </section>
   </main>

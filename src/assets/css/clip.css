@@ -126,6 +126,7 @@ body.page-clip {
 
 .y2k-well {
   margin-top: 4px;
+  width: 100%;
   background: #000000;
   border-top: 3px solid var(--y2k-chrome-lo);
   border-left: 3px solid var(--y2k-chrome-lo);
@@ -137,19 +138,20 @@ body.page-clip {
   min-height: 0;
 }
 
-.clip-video {
-  display: block;
+.y2k-embed-wrap {
   width: 100%;
-  max-width: 100%;
+  aspect-ratio: 16 / 9;
   max-height: calc(100dvh - 190px);
-  height: auto;
+  max-width: calc((100dvh - 190px) * 16 / 9);
+  margin-inline: auto;
   background: #000000;
 }
 
-.clip-video::cue {
-  font-family: 'Verdana', var(--body);
-  background: #000000;
-  color: var(--y2k-yellow);
+.clip-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .y2k-statusbar {
@@ -184,7 +186,8 @@ body.page-clip {
     box-shadow: 5px 5px 0 #000000;
   }
 
-  .clip-video {
+  .y2k-embed-wrap {
     max-height: calc(100dvh - 175px);
+    max-width: calc((100dvh - 175px) * 16 / 9);
   }
 }

@@ -18,6 +18,9 @@ const ALLOWED_EXTERNAL = new Set([
   ...site.social.map((s) => s.url),
   'https://schema.org'
 ]);
+const ALLOWED_EMBED_PREFIXES = [
+  'https://www.youtube-nocookie.com/embed/'
+];
 
 console.log('--- Link checker ---');
 if (!fs.existsSync(DIST)) { console.error('FAIL: dist/ not found. Run the build first.'); process.exit(1); }
@@ -53,7 +56,7 @@ for (const file of htmlFiles) {
     } else if (/^https?:\/\//.test(url)) {
       if (url.startsWith(site.url + '/')) {
         if (!resolves(url.slice(site.url.length))) problems.push(`${rel}: broken link ${url}`);
-      } else if (!ALLOWED_EXTERNAL.has(url)) {
+      } else if (!ALLOWED_EXTERNAL.has(url) && !ALLOWED_EMBED_PREFIXES.some((p) => url.startsWith(p))) {
         problems.push(`${rel}: external link not on the allowlist ${url}`);
       }
     } else {

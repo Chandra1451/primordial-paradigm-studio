@@ -108,7 +108,7 @@ const sparkOne = {
   heading: 'Keep the spark alive.',
   mantra: 'Some days you need a serious plan. Other days you just need a good laugh and a push to begin.',
   sectionLabel: 'First video',
-  videoSrc: '/assets/video/spark-1.mp4',
+  embedSrc: 'https://www.youtube-nocookie.com/embed/nO9pYKXkoWE?rel=0',
   videoLabel: 'First motivational video',
   playLabel: 'Watch video',
   autoplay: false,
@@ -142,16 +142,15 @@ const sparkTwo = {
   endedMessage: 'Second clip finished — watch again or head back to the first.'
 };
 
-write('/spark/', renderReelPage({ ...sparkOne, peer: sparkTwo }), { inSitemap: false });
-write('/spark/2/', renderReelPage({ ...sparkTwo, peer: sparkOne }), { inSitemap: false });
+write('/spark/', renderReelPage({ ...sparkOne, self: sparkOne, peer: sparkTwo }), { inSitemap: false });
+write('/spark/2/', renderReelPage({ ...sparkTwo, self: sparkTwo, peer: sparkOne }), { inSitemap: false });
 
-// 3c. Minimal unlisted single-video link (first video only, year-2000s aesthetic, fits viewport).
+// 3c. Minimal unlisted single-video link (first video via YouTube embed, year-2000s aesthetic, fits viewport).
 write('/clip/', renderClipPage({
   title: `Important Internet Broadcast: ${site.name}`,
   heading: 'Important Internet Broadcast',
   windowTitle: 'clip_01.mp4 — Media Player 2000',
-  videoSrc: '/assets/video/spark-1.mp4',
-  trackSrc: '/assets/video/spark-1.vtt'
+  embedSrc: 'https://www.youtube-nocookie.com/embed/nO9pYKXkoWE?rel=0&cc_load_policy=1'
 }), { inSitemap: false });
 
 // 4. Public files (.htaccess, favicon).
