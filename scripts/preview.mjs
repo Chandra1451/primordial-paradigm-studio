@@ -22,7 +22,10 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
-  '.json': 'application/json'
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+  '.vtt': 'text/vtt; charset=utf-8',
+  '.mp4': 'video/mp4'
 };
 
 if (!fs.existsSync(DIST_DIR)) {
@@ -53,9 +56,28 @@ const server = http.createServer((req, res) => {
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
   try {
+    const stat = fs.statSync(filePath);
+    const range = req.headers.range;
+    if (range && ext === '.mp4') {
+      const [startStr, endStr] = range.replace(/bytes=/, '').split('-');
+      const start = parseInt(startStr, 10) || 0;
+      const end = endStr ? Math.min(parseInt(endStr, 10), stat.size - 1) : stat.size - 1;
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': contentType,
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
     const data = fs.readFileSync(filePath);
     res.writeHead(200, {
       'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': stat.size,
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff'
     });

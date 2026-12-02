@@ -50,7 +50,10 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
-  '.json': 'application/json'
+  '.json': 'application/json',
+  '.woff2': 'font/woff2',
+  '.vtt': 'text/vtt; charset=utf-8',
+  '.mp4': 'video/mp4'
 };
 
 // Serve pages with the same Content-Security-Policy the live server sends (public/.htaccess),
@@ -78,8 +81,25 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   try {
+    const stat = fs.statSync(filePath);
+    const range = req.headers.range;
+    if (range && ext === '.mp4') {
+      const [startStr, endStr] = range.replace(/bytes=/, '').split('-');
+      const start = parseInt(startStr, 10) || 0;
+      const end = endStr ? Math.min(parseInt(endStr, 10), stat.size - 1) : stat.size - 1;
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': contentType,
+        'Cache-Control': 'no-store',
+        'Content-Security-Policy': CSP
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
     const data = await readFile(filePath);
-    res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
+    res.writeHead(200, { 'Content-Type': contentType, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
     res.end(data);
   } catch (err) {
     res.writeHead(500, { 'Content-Type': 'text/plain' });
@@ -237,6 +257,9 @@ try {
     '/learn/sample-layout/',
     '/services/',
     '/about/',
+    '/spark/',
+    '/spark/2/',
+    '/clip/',
     '/404.html'
   ];
   const VIEWPORTS = [
@@ -330,7 +353,9 @@ try {
     '/games/ninefold-chaos/journal/': { '.opening h1': 7, '.entry div p': 7, '.margin': 4.5 },
     '/games/ninefold-chaos/journal/starting-the-journal/': { '.entry-body p': 7, '.margin': 4.5 },
     '/learn/sample-layout/': { '.essay-body p': 7, '.kicker': 4.5, '.essay-body h2': 4.5, 'pre': 7, '.note': 7 },
-    '/services/': { '.page-body p': 7, '.eyebrow': 4.5 }
+    '/services/': { '.page-body p': 7, '.eyebrow': 4.5 },
+    '/spark/': { '.reel-mantra': 7, '.reel-note-text': 7, '.eyebrow': 4.5 },
+    '/spark/2/': { '.reel-mantra': 7, '.reel-note-text': 7, '.eyebrow': 4.5 }
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const mouse = (type, x, y) => pageClient.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });

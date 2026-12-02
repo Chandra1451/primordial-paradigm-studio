@@ -20,6 +20,8 @@ import { renderGamesIndex, renderGamePage } from '../src/templates/games.js';
 import { renderJournalIndex, renderJournalEntry } from '../src/templates/journal.js';
 import { renderWritingIndex, renderEssay } from '../src/templates/writing.js';
 import { renderContentPage, renderNotFound } from '../src/templates/page.js';
+import { renderReelPage } from '../src/templates/reel.js';
+import { renderClipPage } from '../src/templates/clip.js';
 
 const CODE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(CODE_ROOT, 'src');
@@ -96,6 +98,61 @@ for (const essay of essays) write(`/learn/${essay.slug}/`, renderEssay(essay), {
 write('/services/', renderContentPage(pages.services, '/services/'));
 write('/about/', renderContentPage(pages.about, '/about/'));
 write('/404.html', renderNotFound(), { inSitemap: false });
+
+// 3b. Unlisted motivational video reel (no nav link, no sitemap entry, noindex).
+const sparkOne = {
+  pageTitle: 'Keep the Spark',
+  description: 'A short unlisted reel.',
+  path: '/spark/',
+  eyebrow: 'Unlisted Reel · First Spark',
+  heading: 'Keep the spark alive.',
+  mantra: 'Some days you need a serious plan. Other days you just need a good laugh and a push to begin.',
+  sectionLabel: 'First video',
+  videoSrc: '/assets/video/spark-1.mp4',
+  videoLabel: 'First motivational video',
+  playLabel: 'Watch video',
+  autoplay: false,
+  noteLabel: "Today's reminder",
+  noteText: 'Progress rarely arrives looking dignified. Laugh at the mess, start anyway, and keep moving.',
+  nextEyebrow: 'Next video',
+  nextTitle: 'Watch the second video →',
+  nextHref: '/spark/2/',
+  nextDesc: 'Ready for round two? Jump straight to the next clip.',
+  endedMessage: 'Clip finished — continue to the second video.'
+};
+
+const sparkTwo = {
+  pageTitle: 'Second Wind',
+  description: 'Second clip of the unlisted reel.',
+  path: '/spark/2/',
+  eyebrow: 'Unlisted Reel · Second Spark',
+  heading: 'Now take the next step.',
+  mantra: 'Momentum beats perfection every single time. Smile, shake off the hesitation, and build what matters.',
+  sectionLabel: 'Second video',
+  videoSrc: '/assets/video/spark-2.mp4',
+  videoLabel: 'Second motivational video',
+  playLabel: 'Watch second video',
+  autoplay: true,
+  noteLabel: 'Keep going',
+  noteText: 'Every big build is a chain of small, slightly ridiculous attempts that refused to quit.',
+  nextEyebrow: 'Previous video',
+  nextTitle: '← Back to the first video',
+  nextHref: '/spark/',
+  nextDesc: 'Want to start from the top? Reopen the first clip.',
+  endedMessage: 'Second clip finished — watch again or head back to the first.'
+};
+
+write('/spark/', renderReelPage({ ...sparkOne, peer: sparkTwo }), { inSitemap: false });
+write('/spark/2/', renderReelPage({ ...sparkTwo, peer: sparkOne }), { inSitemap: false });
+
+// 3c. Minimal unlisted single-video link (first video only, year-2000s aesthetic, fits viewport).
+write('/clip/', renderClipPage({
+  title: `Important Internet Broadcast: ${site.name}`,
+  heading: 'Important Internet Broadcast',
+  windowTitle: 'clip_01.mp4 — Media Player 2000',
+  videoSrc: '/assets/video/spark-1.mp4',
+  trackSrc: '/assets/video/spark-1.vtt'
+}), { inSitemap: false });
 
 // 4. Public files (.htaccess, favicon).
 for (const file of fs.readdirSync(PUBLIC)) fs.copyFileSync(path.join(PUBLIC, file), path.join(DIST, file));
