@@ -10,10 +10,12 @@ export const site = {
   locale: 'en',
 
   // Plain links only: no embedded feeds or tracking widgets.
-  // LinkedIn is added when the owner creates the page and supplies its URL.
+  // GitHub org (Primordial-Paradigm) held back until public .github commit history no longer shows personal account.
   social: [
     { name: 'YouTube', url: 'https://www.youtube.com/@PrimordialParadigm' },
-    { name: 'Instagram', url: 'https://www.instagram.com/primordialparadigm' }
+    { name: 'Instagram', url: 'https://www.instagram.com/primordialparadigm/' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/primordialparadigm/' },
+    { name: 'X', url: 'https://x.com/PrimordialPLabs' }
   ],
 
   nav: [
