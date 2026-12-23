@@ -48,6 +48,7 @@ screenshots/
 *.jpeg
 *.webp
 !src/assets/images/**/*
+!public/*.png
 
 # --- Planning Docs & Prompt Files ---
 /[0-9][0-9]_*.md

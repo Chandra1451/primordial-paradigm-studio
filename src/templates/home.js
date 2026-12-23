@@ -42,7 +42,7 @@ export function renderHome(home, game, latestEntry) {
     main,
     scripts: ['grow-name'],
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, email: site.email, sameAs: site.social.map((s) => s.url) },
+      { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: `${site.url}/icon-512.png`, email: site.email, sameAs: site.social.map((s) => s.url) },
       { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }
     ]
   });
