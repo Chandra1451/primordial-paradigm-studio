@@ -1,0 +1,294 @@
+/* Unlisted motivational video reel (Clay palette, Tektur + Figtree, growth-ring stage).
+   All colours come from CSS variables in site.css. No pill shapes; sharp poster geometry. */
+
+.reel-head {
+  margin: clamp(24px, 4vw, 56px) var(--gutter) 0;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.reel-head h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.4rem, 6.2vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.reel-mantra {
+  margin: 18px 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.reel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+  margin: clamp(28px, 4vw, 48px) var(--gutter) 0;
+  padding-top: 28px;
+  border-top: 2px solid var(--text);
+}
+
+/* Stepped growth-ring screening frame */
+.reel-stage {
+  min-width: 0;
+}
+
+.reel-frame {
+  border: 3px solid var(--text);
+  background: var(--ground);
+  padding: 10px;
+  box-shadow:
+    6px 6px 0 0 var(--ring-2),
+    12px 12px 0 0 var(--ring-3),
+    18px 18px 0 0 var(--ring-4);
+}
+
+.reel-screen {
+  position: relative;
+  background: var(--text);
+  border: 2px solid var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reel-overlay-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--soft-rule);
+  cursor: pointer;
+}
+
+.reel-overlay-play[hidden] {
+  display: none;
+}
+
+.reel-overlay-play span {
+  display: inline-block;
+  padding: 14px 24px;
+  border: 3px solid var(--text);
+  background: var(--ring-4);
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 6px 6px 0 0 var(--text);
+}
+
+.reel-overlay-play:hover span,
+.reel-overlay-play:focus-visible span {
+  background: var(--ground);
+  color: var(--text);
+}
+
+.reel-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 68vh;
+  height: auto;
+  background: var(--text);
+}
+
+.reel-embed-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--text);
+}
+
+.reel-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.reel-cells[hidden],
+.reel-controls[hidden] {
+  display: none;
+}
+
+/* Growth-ring progress cells below video */
+.reel-cells {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.reel-cell {
+  display: block;
+  height: 10px;
+  border: 1px solid var(--text);
+  background: var(--panel);
+  transition: background-color 140ms linear;
+}
+
+.reel-cell.band-1[data-lit="true"] { background: var(--ring-1); }
+.reel-cell.band-2[data-lit="true"] { background: var(--ring-2); }
+.reel-cell.band-3[data-lit="true"] { background: var(--ring-3); }
+.reel-cell.band-4[data-lit="true"] { background: var(--ring-4); }
+
+/* Controls row */
+.reel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 28px;
+}
+
+.reel-btn {
+  appearance: none;
+  border: 2px solid var(--text);
+  border-radius: 0;
+  background: var(--ground);
+  color: var(--text);
+  padding: 10px 16px;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.reel-btn:hover,
+.reel-btn:focus-visible {
+  background: var(--text);
+  color: var(--ground);
+}
+
+.reel-btn-primary {
+  background: var(--ring-4);
+  color: var(--text);
+}
+
+.reel-btn-primary:hover,
+.reel-btn-primary:focus-visible {
+  background: var(--text);
+  color: var(--ring-4);
+}
+
+.reel-status {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--label);
+}
+
+/* Motivational note & next-video column */
+.reel-aside {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.reel-note {
+  padding: 20px 22px;
+  border: 2px solid var(--text);
+  border-left: 8px solid var(--ring-2);
+  background: var(--ground);
+}
+
+.reel-note-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.reel-next {
+  padding: 22px;
+  border: 2px solid var(--text);
+  border-left: 8px solid var(--ring-3);
+  background: var(--ground);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.reel-next[data-ended="true"] {
+  background: var(--highlight);
+  border-left-color: var(--ring-2);
+  box-shadow: 6px 6px 0 0 var(--text);
+}
+
+.reel-next-link {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  color: var(--text);
+}
+
+.reel-next-link:hover,
+.reel-next-link:focus-visible {
+  color: var(--label);
+}
+
+.reel-next-desc {
+  margin: 12px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .reel-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .reel-frame {
+    padding: 6px;
+    box-shadow:
+      4px 4px 0 0 var(--ring-2),
+      8px 8px 0 0 var(--ring-3);
+  }
+
+  .reel-cells {
+    gap: 2px;
+  }
+
+  .reel-cell {
+    height: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-cell,
+  .reel-next {
+    transition: none;
+  }
+}
